@@ -77,4 +77,10 @@ if st.button("Submit Evaluation"):
         # Redirect back to Qualtrics
         qualtrics_return = "https://qualtricsxmnkcgrv9vm.qualtrics.com/jfe/form/SV_3HLtqnn6a0WHezs"
         params = urlencode({"completed": "true"})
+        params = urlencode({
+    "completed": "true",
+    "relevance": relevance,
+    "decisiveness": decisiveness,
+    "accuracy": accuracy
+})
         st.markdown(f"[Click here to return to the survey]({qualtrics_return}?{params})")
